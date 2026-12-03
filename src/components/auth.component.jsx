@@ -14,6 +14,7 @@ const Auth = ({ isSignedIn }) => {
   });
 
 
+  console.log("data ::::" , data);
   const { login } = useContext(AuthContext);
   const { setUserOnLogin } = useContext(UserContext);
   // console.log(data);
@@ -22,6 +23,8 @@ const Auth = ({ isSignedIn }) => {
 
   const handleSignUp = (e) => {
     e.preventDefault();
+
+    console.log("sign up trigeered :::::::::::::::::" );
 
     fetch("http://localhost:5000/api/yap/users/sign-up" , {
       method:"POST",
@@ -53,6 +56,13 @@ const Auth = ({ isSignedIn }) => {
     });
     
   }
+
+
+  // const handleSignUp = (e) => {
+
+  //   e.preventDefault();
+  //   console.log("sign up triggered ::::::::::::::");
+  // }
 
   const handleInput = (e) => {
     setData({
@@ -128,6 +138,7 @@ const Auth = ({ isSignedIn }) => {
                 <span
                   onClick={() => {
                     navigate("/sign-up");
+                    // handleSignUp();
                   }}
                   className="underline text-blue cursor-pointer"
                 >
